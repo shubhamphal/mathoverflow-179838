@@ -3254,13 +3254,13 @@ private theorem tFl {G : Type} [Group G] [Fintype G] [DecidableEq G]
     (TensorProduct.lid ℂ ℂ).toLinearMap.comp
      (TensorProduct.map (ev (1,j * E) - ev (1,j)) (ev (1,j⁻¹)))
    have aw : F (TensorProduct.map I.toSubmodule.subtype I.toSubmodule.subtype w)=0 := by
-    refine w.induction_on (map_zero F) (fun x y => ?_) (fun _ _ hx hy => by
-     rw [map_add,map_add,hx,hy,azr])
-    change (x.1.coeff (1,j * E) - x.1.coeff (1,j)) * y.1.coeff (1,j⁻¹)=0
-    rw [x.2.2 j ⟨E,aD⟩,sub_self,zmu]
-   rw [hw] at aw
-   have aE : F (A.comul pI) = -1 := by
-    dsimp only [pI];rw [R,map_sum]
+    induction w using TensorProduct.induction_on with
+    | zero => rw [map_zero, map_zero]
+    | add _ _ hx hy => rw [map_add, map_add, hx, hy, azr]
+    | tmul x y =>
+      change (x.1.coeff (1,j * E) - x.1.coeff (1,j)) * y.1.coeff (1,j⁻¹)=0
+      rw [x.2.2 j ⟨E,aD⟩,sub_self,zmu]
+   rw [hw] at aw; have aE : F (A.comul pI) = -1 := by dsimp only [pI]; rw [R, map_sum]
     simp only [F,LinearMap.coe_comp,Function.comp_apply,LinearEquiv.coe_toLinearMap,
      tmt,TensorProduct.lid_tmul,LinearMap.sub_apply,sem]
     have a8 : j ≠ j * E := fun he=>S <| by
@@ -3304,11 +3304,11 @@ private theorem tFl {G : Type} [Group G] [Fintype G] [DecidableEq G]
     (TensorProduct.lid ℂ ℂ).toLinearMap.comp
      (TensorProduct.map (ev (z,j)) (ev (q60 hF z j,j⁻¹)))
    have aw : F (TensorProduct.map J.toSubmodule.subtype J.toSubmodule.subtype w)=0 := by
-    refine w.induction_on (map_zero F) (fun x y => ?_)
-     (fun _ _ hx hy => by rw [map_add, map_add, hx, hy, azr])
-    change x.1.coeff (z,j) * y.1.coeff (q60 hF z j,j⁻¹)=0;rw [x.2 z j hβnot,zmu]
-   rw [hw] at aw
-   have aE : F (A.comul (eA (z,1)))=1 := by
+    induction w using TensorProduct.induction_on with
+    | zero => rw [map_zero, map_zero]
+    | add _ _ hx hy => rw [map_add, map_add, hx, hy, azr]
+    | tmul x y => change x.1.coeff (z,j) * y.1.coeff (q60 hF z j,j⁻¹)=0; rw [x.2 z j hβnot,zmu]
+   rw [hw] at aw; have aE : F (A.comul (eA (z,1)))=1 := by
     rw [al,map_sum,Finset.sum_eq_single j]
     · simp [F,as]
     · intro r _ hr
