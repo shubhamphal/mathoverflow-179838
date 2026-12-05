@@ -3248,19 +3248,19 @@ private theorem tFl {G : Type} [Group G] [Fintype G] [DecidableEq G]
   ¬ I.IsSubbialgebra ∧ ¬ I.IsHopfStarSubalgebra := by
   rintro ⟨s,hs,k,hk,S⟩
   have au : ¬ I.IsSubbialgebra := by
-   intro av;obtain ⟨w,hw⟩:=av C;let j : d:=⟨s,hs⟩;let E : d:=⟨k,hK hk⟩
-   have aD : E ∈ e:=hk
-   let F : TensorProduct ℂ A.Carrier A.Carrier →ₗ[ℂ] ℂ :=
-    (TensorProduct.lid ℂ ℂ).toLinearMap.comp
+   intro av;obtain ⟨w,hw⟩:=av C;let j : d:=⟨s,hs⟩;let E : d:=⟨k,hK hk⟩;have aD : E ∈ e:=hk
+   let F : TensorProduct ℂ A.Carrier A.Carrier →ₗ[ℂ] ℂ := (TensorProduct.lid ℂ ℂ).toLinearMap.comp
      (TensorProduct.map (ev (1,j * E) - ev (1,j)) (ev (1,j⁻¹)))
    have aw : F (TensorProduct.map I.toSubmodule.subtype I.toSubmodule.subtype w)=0 := by
-    induction w using TensorProduct.induction_on with
+    clear hw; induction w using TensorProduct.induction_on with
     | zero => rw [map_zero, map_zero]
     | add _ _ hx hy => rw [map_add, map_add, hx, hy, azr]
     | tmul x y =>
       change (x.1.coeff (1,j * E) - x.1.coeff (1,j)) * y.1.coeff (1,j⁻¹)=0
       rw [x.2.2 j ⟨E,aD⟩,sub_self,zmu]
-   rw [hw] at aw; have aE : F (A.comul pI) = -1 := by dsimp only [pI]; rw [R, map_sum]
+   rw [hw] at aw
+   have aE : F (A.comul pI) = -1 := by
+    dsimp only [pI];rw [R,map_sum]
     simp only [F,LinearMap.coe_comp,Function.comp_apply,LinearEquiv.coe_toLinearMap,
      tmt,TensorProduct.lid_tmul,LinearMap.sub_apply,sem]
     have a8 : j ≠ j * E := fun he=>S <| by
@@ -3300,15 +3300,15 @@ private theorem tFl {G : Type} [Group G] [Fintype G] [DecidableEq G]
     S (q59 hF z j).1 (q59 hF z j).2 (q60 hF z j).1 hβ
      (q61 hF z j).symm
    obtain ⟨w,hw⟩:=av ao
-   let F : TensorProduct ℂ A.Carrier A.Carrier →ₗ[ℂ] ℂ :=
-    (TensorProduct.lid ℂ ℂ).toLinearMap.comp
+   let F : TensorProduct ℂ A.Carrier A.Carrier →ₗ[ℂ] ℂ := (TensorProduct.lid ℂ ℂ).toLinearMap.comp
      (TensorProduct.map (ev (z,j)) (ev (q60 hF z j,j⁻¹)))
    have aw : F (TensorProduct.map J.toSubmodule.subtype J.toSubmodule.subtype w)=0 := by
-    induction w using TensorProduct.induction_on with
+    clear hw; induction w using TensorProduct.induction_on with
     | zero => rw [map_zero, map_zero]
     | add _ _ hx hy => rw [map_add, map_add, hx, hy, azr]
     | tmul x y => change x.1.coeff (z,j) * y.1.coeff (q60 hF z j,j⁻¹)=0; rw [x.2 z j hβnot,zmu]
-   rw [hw] at aw; have aE : F (A.comul (eA (z,1)))=1 := by
+   rw [hw] at aw
+   have aE : F (A.comul (eA (z,1)))=1 := by
     rw [al,map_sum,Finset.sum_eq_single j]
     · simp [F,as]
     · intro r _ hr
