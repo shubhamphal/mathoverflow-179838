@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Mathoverflow179838.kacCoideal_odd_fpdim_quantization",
+    "Mathoverflow179838.kacCoideal_even_integrality_and_index_four_exclusion",
+    "Mathoverflow179838.not_mathoverflow_179838",
+    "Mathoverflow179838.small_integer_indices_and_minimality",
+    "Mathoverflow179838.takeuchi_kacCoideal_of_exactFactorization",
+    "Mathoverflow179838.bischHaagerup_odd_simple_dimensions",
+    "Mathoverflow179838.bischHaagerup_kacCoideal_iff",
+    "Mathoverflow179838.dihedral_index4_kacCoideal_dichotomy",
+    "Mathoverflow179838.exists_nonKacCoideal_bischHaagerup_iff_not_squarefree",
+    "Mathoverflow179838.a5_overgroup_factorization_strictly_necessary"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ],
+  "enable_nanoda": true
+}

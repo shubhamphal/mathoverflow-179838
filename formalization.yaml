@@ -1,0 +1,328 @@
+version: "v0.4"
+
+project:
+  name: "mathoverflow-179838"
+  description: >
+    Complete Lean 4 and Mathlib formalization resolving MathOverflow question 179838 ("Are the
+    integer index finite depth irreducible subfactors Kac-coideal?", posed by Sebastien Palcoux on
+    September 1, 2014) in the negative, together with general Frobenius-Perron quantization
+    obstructions for Kac-coideal subfactors and a complete classification in the Bisch-Haagerup
+    family. Working in spherical rigid C-star-2-categories, we prove odd-sector FPdim and
+    Markov-trace quantization and even-sector integrality with index-4 exclusion, refute the
+    question at the sharp minimal integer index 4 via the S_3 Bisch-Haagerup D_5^{(1)} subfactor
+    (irreducible, depth 3, index 4, odd simple dimensions (2, 1, 1)), construct Takeuchi
+    bicrossed-product Kac algebras and nested left coideal star-subalgebras from exact group
+    factorizations, establish a six-way Kac-coideal equivalence for finite-depth Bisch-Haagerup
+    subfactors, classify the dihedral D_{m+2}^{(1)} index-4 family by parity of m (including
+    genuine non-Hopf coideals for all even m >= 4), prove that non-Kac-coideal finite-depth
+    Bisch-Haagerup subfactors exist at integer index n >= 1 iff n is not squarefree, and prove
+    strict necessity of finite overgroup factorizations on A_5 at index 12.
+  authors:
+    - "Shubham Milind Phal"
+    - "Gemini (Google DeepMind)"
+  responsible_maintainers:
+    - "Shubham Milind Phal"
+  license: "Apache-2.0"
+
+classification:
+  arxiv:
+    - "math.OA"
+    - "math.QA"
+    - "math.CT"
+    - "math.GR"
+  msc2020:
+    - "46L37"
+    - "16T05"
+    - "18M20"
+    - "20D40"
+
+sources:
+  - title: "Kac-Coideal Subfactors, Odd-Sector Frobenius-Perron Quantization, and Bisch-Haagerup Inclusions"
+    authors:
+      - "Shubham Milind Phal"
+      - "Gemini (Google DeepMind)"
+    type: "original-proof"
+    location: "paper/mathoverflow_179838.pdf"
+    relationship: "other"
+    note: >
+      Accompanying self-contained 20-page AMS paper (LaTeX source at
+      paper/mathoverflow_179838.tex) proving odd-sector Frobenius-Perron and Markov-trace
+      quantization, the minimal index-4 S_3 Bisch-Haagerup D_5^{(1)} negative resolution of
+      MathOverflow 179838, the Takeuchi bicrossed-product Kac-coideal realization, the six-way
+      Bisch-Haagerup Kac-coideal characterization, the dihedral D_{m+2}^{(1)} parity dichotomy, the
+      exact squarefree-index classification, and strict overgroup necessity on A_5 at index 12.
+    license: "Apache-2.0"
+    author_endorsement: "participated"
+  - title: "Are the integer index finite depth irreducible subfactors Kac-coideal?"
+    authors:
+      - "Sebastien Palcoux"
+    type: "web"
+    location: "https://mathoverflow.net/questions/179838"
+    relationship: "background"
+    note: >
+      MathOverflow question 179838 (posed September 1, 2014; revised September 28, 2015), asking
+      whether every irreducible finite-depth subfactor planar algebra of integer Jones index is
+      Kac-coideal (realizable as an intermediate subfactor of an irreducible finite-index depth-2
+      subfactor).
+  - title: "Composition of subfactors: new examples of infinite depth subfactors"
+    authors:
+      - "Dietmar Bisch"
+      - "Uffe Haagerup"
+    type: "paper"
+    location: "https://doi.org/10.1016/S0012-9593(97)89927-2"
+    relationship: "background"
+    note: >
+      Annales Scientifiques de l'Ecole Normale Superieure (4) 29 (1996), no. 3, 329-383;
+      background on Bisch-Haagerup composite subfactors R^H subset R rtimes K of index |H| * |K|.
+  - title: "A Galois correspondence for II_1 factors and quantum groupoids"
+    authors:
+      - "Dmitri Nikshych"
+      - "Leonid Vainerman"
+    type: "paper"
+    location: "https://doi.org/10.1006/jfan.2000.3657"
+    relationship: "background"
+    note: >
+      Journal of Functional Analysis 178 (2000), no. 1, 113-142; background on the correspondence
+      between intermediate subfactors of irreducible depth-2 inclusions and coideal
+      star-subalgebras of finite-dimensional Kac algebras.
+  - title: "Matched pairs of groups and bismash products of Hopf algebras"
+    authors:
+      - "Mitsuhiro Takeuchi"
+    type: "paper"
+    location: "https://doi.org/10.1080/00927878108822621"
+    relationship: "background"
+    note: >
+      Communications in Algebra 9 (1981), no. 8, 841-882; background on bicrossed-product Hopf
+      algebras attached to exact factorizations of finite groups.
+  - title: "A theory of dimension"
+    authors:
+      - "Roberto Longo"
+      - "John E. Roberts"
+    type: "paper"
+    location: "https://doi.org/10.1023/A:1007714415067"
+    relationship: "background"
+    note: >
+      K-Theory 11 (1997), no. 2, 103-159; background on spherical rigid C-star-2-categories,
+      conjugate equations, and intrinsic Longo-Roberts dimension.
+
+status:
+  scope: >
+    Complete proofs of all 10 exported theorems in namespace Mathoverflow179838: odd-sector
+    Frobenius-Perron dimension, normalized Markov-trace, and global-index quantization for
+    Kac-coideal subfactors (kacCoideal_odd_fpdim_quantization); even-sector FPdim integrality and
+    index-4 (1, 3) exclusion (kacCoideal_even_integrality_and_index_four_exclusion); negative
+    resolution of MathOverflow 179838 via the irreducible depth-3 index-4 S_3 Bisch-Haagerup
+    D_5^{(1)} subfactor (not_mathoverflow_179838); automatic Kac-coideal structure at indices 1
+    and 2, index-3 existence, and sharp minimality of index 4 (small_integer_indices_and_minimality);
+    Takeuchi bicrossed-product Kac-algebra and nested left coideal star-subalgebra construction
+    with normalized Haar projections and exact Hopfness criterion
+    (takeuchi_kacCoideal_of_exactFactorization); double-coset odd simple dimensions in
+    Bisch-Haagerup inclusions (bischHaagerup_odd_simple_dimensions); six-way Bisch-Haagerup
+    Kac-coideal characterization (bischHaagerup_kacCoideal_iff); dihedral D_{m+2}^{(1)} index-4
+    parity dichotomy and genuine non-Hopf coideal models for even m >= 4
+    (dihedral_index4_kacCoideal_dichotomy); exact squarefree-index classification for all n >= 1
+    (exists_nonKacCoideal_bischHaagerup_iff_not_squarefree); and strict necessity of finite
+    overgroup exact factorizations on A_5 at index 12
+    (a5_overgroup_factorization_strictly_necessary).
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+
+automation:
+  methods:
+    - method: "agent"
+      models:
+        - "Gemini"
+      framework: "Google DeepMind proving and verification pipeline"
+      tool_setup: >
+        Gemini system performing proof construction, Lean 4 formalization against Mathlib, kernel
+        and axiom verification, comparator checking, and AMS paper preparation.
+      scope: >
+        Spherical rigid C-star-2-category and depth-2 intermediate Frobenius-Perron quantization,
+        unitary G-graded bimodule 2-category C(G) and Bisch-Haagerup standard invariant, S_3
+        D_5^{(1)} minimal index-4 counterexample, Takeuchi bicrossed-product Kac algebra and
+        nested coideal star-subalgebras with Haar projections, six-way Bisch-Haagerup equivalence,
+        dihedral D_{m+2}^{(1)} parity classification, exact squarefree-index characterization, A_5
+        overgroup necessity, Lean 4 formalization in Mathoverflow179838.lean, and companion paper
+        paper/mathoverflow_179838.tex.
+
+review:
+  status: "self-assessed"
+  reviewers:
+    - "Shubham Milind Phal"
+  notes: >
+    Verified statement fidelity of RigidCStar2Cat, SubfactorInclusion, Unitary2Functor,
+    IsKacCoideal, KacAlgebra, LeftCoidealStarSubalgebra, GroupSubgroup2Cat, and all 10 exported
+    theorems against MathOverflow question 179838, checked zero-sorry and standard-axiom-only
+    compilation under mathlibStandardSet linters at default heartbeat budget, verified
+    Challenge.lean against Solution.lean with comparator, and checked declaration and proof
+    alignment with paper/mathoverflow_179838.tex.
+
+dependencies:
+  lean: "leanprover/lean4:v4.35.0-rc2"
+  mathlib: "v4.35.0-rc2"
+
+entrypoints:
+  - path: "Mathoverflow179838.lean"
+    description: >
+      Self-contained definitions and complete proofs of Kac-coideal Frobenius-Perron quantization,
+      the S_3 Bisch-Haagerup D_5^{(1)} negative resolution of MathOverflow question 179838, the
+      Takeuchi Kac-coideal realization, the six-way Bisch-Haagerup characterization, the dihedral
+      index-4 dichotomy, the squarefree-index classification, and A_5 overgroup necessity.
+
+alignment:
+  definitions:
+    - source: "Section 2.1"
+      lean: "Mathoverflow179838.RigidCStar2Cat"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Spherical unitarily Karoubi-complete rigid C-star-2-category with intrinsic Longo-Roberts dimension."
+    - source: "Section 2.2"
+      lean: "Mathoverflow179838.SubfactorInclusion"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Finite-index subfactor inclusion represented by a nonzero 1-morphism X : N -> M."
+    - source: "Section 2.2, eq. (2.3)"
+      lean: "Mathoverflow179838.SubfactorInclusion.HasOddMarkovTrace"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Normalized odd-sector Markov trace predicate tr_X(Y) = d(Y) / d(X)."
+    - source: "Section 2.2"
+      lean: "Mathoverflow179838.Unitary2Functor"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Full and faithful dimension-preserving unitary rigid 2-functor between spherical rigid C-star-2-categories."
+    - source: "Section 2.2"
+      lean: "Mathoverflow179838.SubfactorInclusion.IsKacCoideal"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Kac-coideal predicate via standard-invariant equivalence to an intermediate of an irreducible depth-2 inclusion."
+    - source: "Section 5"
+      lean: "Mathoverflow179838.KacAlgebra"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Finite-dimensional complex Kac algebra (involutive Hopf C-star-algebra)."
+    - source: "Section 5"
+      lean: "Mathoverflow179838.LeftCoidealStarSubalgebra"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Unital left coideal star-subalgebra B of a finite-dimensional Kac algebra A."
+    - source: "Section 5"
+      lean: "Mathoverflow179838.LeftCoidealStarSubalgebra.IsHaarProjection"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Normalized self-adjoint two-sided Haar projection of a left coideal star-subalgebra."
+    - source: "Section 5"
+      lean: "Mathoverflow179838.IsExactFactorization"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Exact finite-group factorization G = F_1 * F_2 with F_1 cap F_2 = {1}."
+    - source: "Section 1.2, Theorem 1.7"
+      lean: "Mathoverflow179838.AreConjugateDisjoint"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Conjugate-disjointness predicate H cap g K g^{-1} = {1} for all g in G."
+    - source: "Section 1.2, Theorem 1.7"
+      lean: "Mathoverflow179838.AdmitsOvergroupExactFactorization"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Existence of a finite overgroup of G admitting an exact factorization separating H and K."
+    - source: "Section 5"
+      lean: "Mathoverflow179838.AdmitsTakeuchiKacCoidealModel"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Existence of a Takeuchi Kac algebra with nested left coideal star-subalgebras of index |H| * |K|."
+    - source: "Section 4.1"
+      lean: "Mathoverflow179838.GroupGradedBimod"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Finite-dimensional unitary G-graded (L_1, L_2)-equivariant Hilbert bundle."
+    - source: "Section 4.1"
+      lean: "Mathoverflow179838.GroupGradedHom"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Grade-preserving (L_1, L_2)-biequivariant linear intertwiner of G-graded bundles."
+    - source: "Section 4.2"
+      lean: "Mathoverflow179838.doubleCosetSet"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Double coset H g K inside a finite group G."
+    - source: "Section 4.2"
+      lean: "Mathoverflow179838.conjInterSubgroup"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Conjugate-intersection subgroup H cap g K g^{-1} inside a finite group G."
+    - source: "Section 4.1, Proposition 4.1"
+      lean: "Mathoverflow179838.GroupSubgroup2Cat"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Spherical rigid C-star-2-category C(G) attached to a finite group G and its subgroups."
+    - source: "Section 4.2, eq. (4.4)"
+      lean: "Mathoverflow179838.GroupSubgroup2Cat.bischHaagerupSubfactor"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Bisch-Haagerup composite subfactor inclusion S(G, H, K) of index |H| * |K| in C(G)."
+    - source: "Section 1.2, Theorem 1.3"
+      lean: "Mathoverflow179838.GroupSubgroup2Cat.s3D5Subfactor"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Minimal index-4 depth-3 S_3 Bisch-Haagerup D_5^{(1)} non-Kac-coideal counterexample."
+    - source: "Section 1.2, Theorem 1.8"
+      lean: "Mathoverflow179838.GroupSubgroup2Cat.dihedralBischHaagerup"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Dihedral index-4 Bisch-Haagerup subfactor inclusion S(D_m) of principal graph D_{m+2}^{(1)}."
+  statements:
+    - source: "Theorem 1.1"
+      lean: "Mathoverflow179838.kacCoideal_odd_fpdim_quantization"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Odd-sector Frobenius-Perron dimension, normalized Markov-trace, and global-index quantization for Kac-coideal subfactors."
+    - source: "Theorem 1.2"
+      lean: "Mathoverflow179838.kacCoideal_even_integrality_and_index_four_exclusion"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Even-sector Frobenius-Perron integrality and exclusion of the index-4 (1, 3) obstruction for Kac-coideal subfactors."
+    - source: "Theorem 1.3"
+      lean: "Mathoverflow179838.not_mathoverflow_179838"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Negative resolution of MathOverflow 179838 via the irreducible depth-3 index-4 S_3 Bisch-Haagerup D_5^{(1)} subfactor."
+    - source: "Theorem 1.4"
+      lean: "Mathoverflow179838.small_integer_indices_and_minimality"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Automatic Kac-coideal property at integer indices 1 and 2, index-3 models, and sharp minimality of index 4."
+    - source: "Theorem 1.5"
+      lean: "Mathoverflow179838.takeuchi_kacCoideal_of_exactFactorization"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Takeuchi bicrossed-product Kac algebra, nested left coideal star-subalgebras, Haar projections, and Hopfness criterion."
+    - source: "Theorem 1.6"
+      lean: "Mathoverflow179838.bischHaagerup_odd_simple_dimensions"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Double-coset odd-sector decomposition and Frobenius-Perron dimensions sqrt(|H|*|K|) / |H cap g K g^{-1}|."
+    - source: "Theorem 1.7"
+      lean: "Mathoverflow179838.bischHaagerup_kacCoideal_iff"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Six-way necessary and sufficient Kac-coideal equivalence and index divisibility |H| * |K| | |G| for Bisch-Haagerup subfactors."
+    - source: "Theorem 1.8"
+      lean: "Mathoverflow179838.dihedral_index4_kacCoideal_dichotomy"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Dihedral D_{m+2}^{(1)} index-4 parity dichotomy (Kac-coideal iff m is even) and genuine non-Hopf coideal models for even m >= 4."
+    - source: "Theorem 1.9"
+      lean: "Mathoverflow179838.exists_nonKacCoideal_bischHaagerup_iff_not_squarefree"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Exact classification of integer indices n >= 1 admitting a non-Kac-coideal finite-depth Bisch-Haagerup subfactor as non-squarefree n."
+    - source: "Theorem 1.10"
+      lean: "Mathoverflow179838.a5_overgroup_factorization_strictly_necessary"
+      module: "Mathoverflow179838"
+      status: "exact"
+      note: "Strict necessity of passing to a proper finite overgroup for exact-factorization realization on A_5 at integer index 12."
